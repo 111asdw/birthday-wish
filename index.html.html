@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- HTML document શરૂ થાય છે -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Mobile responsive design માટે -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday</title>
+
+    <style>
+    /* ===== BASIC RESET ===== */
+    /* બધા elements ની default margin padding દૂર કરે */
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    /* ===== BODY STYLE ===== */
+    body{
+        height:100vh; /* આખી screen height */
+        font-family:'Segoe UI', sans-serif;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        overflow:hidden; /* confetti screen બહાર ન જાય */
+    }
+
+    /* ===== MAIN CARD ===== */
+    .card{
+        width:92%;
+        max-width:420px;
+        background:#fff;
+        padding:22px;
+        border-radius:20px;
+        text-align:center;
+        box-shadow:0 15px 35px rgba(0,0,0,0.25);
+        animation:pop 1.2s ease;
+        position:relative;
+    }
+
+    /* Card load animation */
+    @keyframes pop{
+        from{transform:scale(0.6);opacity:0;}
+        to{transform:scale(1);opacity:1;}
+    }
+
+    /* ===== BRAND NAME ===== */
+    .brand{
+        font-size:14px;
+        font-weight:bold;
+        color:#ff4081;
+        margin-bottom:5px;
+    }
+
+    /* ===== PHOTO ===== */
+    .photo{
+        width:110px;
+        height:110px;
+        border-radius:50%;
+        object-fit:cover;
+        border:4px solid #ff4081;
+        margin:10px auto;
+    }
+
+    /* ===== TEXT ===== */
+    h1{
+        font-size:24px;
+        color:#ff4081;
+    }
+
+    h2{
+        font-size:30px;
+        margin:8px 0;
+        color:#333;
+    }
+
+    p{
+        font-size:15px;
+        color:#555;
+    }
+
+    /* ===== CAKE SECTION ===== */
+    .cake-box{
+        margin-top:15px;
+        cursor:pointer; /* tap કરવા સૂચવે */
+    }
+
+    /* Cake wrapper – 3 cake pieces hold કરે */
+    .cake-wrapper{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+    }
+
+    /* Cake pieces common style */
+    .cake-piece{
+        font-size:70px;
+        transition:all 0.8s ease;
+    }
+
+    /* Cut થયા પછી left cake */
+    .cut .left{
+        transform:translateX(-45px) rotate(-18deg);
+    }
+
+    /* Cut થયા પછી center cake */
+    .cut .center{
+        transform:translateY(20px) scale(0.9);
+    }
+
+    /* Cut થયા પછી right cake */
+    .cut .right{
+        transform:translateX(45px) rotate(18deg);
+    }
+
+    /* Instruction text */
+    .cut-text{
+        font-size:14px;
+        color:#777;
+        margin-top:5px;
+    }
+
+    /* ===== BUTTON ===== */
+    button{
+        margin-top:12px;
+        padding:10px 20px;
+        border:none;
+        background:#ff4081;
+        color:#fff;
+        border-radius:30px;
+        font-size:14px;
+        cursor:pointer;
+    }
+
+    /* ===== CONFETTI ===== */
+    .confetti{
+        position:absolute;
+        width:8px;
+        height:14px;
+        top:-20px;
+        animation:fall linear infinite;
+    }
+
+    @keyframes fall{
+        to{
+            transform:translateY(110vh) rotate(360deg);
+        }
+    }
+
+    /* Sender name */
+    .from{
+        margin-top:12px;
+        font-weight:bold;
+        color:#444;
+    }
+    </style>
+</head>
+
+<body>
+
+<!-- ===== MAIN CARD ===== -->
+<div class="card">
+
+    <!-- Brand name -->
+    <div class="brand">HK COMPUTER CLASSES</div>
+
+    <!-- Birthday person photo -->
+    <img src="wednesday-season-2-part-2-68b8930901d7e.avif" class="photo" alt="Birthday Photo">
+
+    <!-- Heading -->
+    <h1>🎉 Happy Birthday 🎂</h1>
+
+    <!-- Name (URL માંથી બદલાશે) -->
+    <h2 id="name">Krisha</h2>
+
+    <!-- Wish message -->
+    <p>
+        May your life be filled with happiness,  
+        success and endless joy 🌸
+    </p>
+
+    <!-- ===== CAKE CUT AREA ===== -->
+    <div class="cake-box" onclick="cutCake()">
+
+        <!-- Cake wrapper -->
+        <div class="cake-wrapper" id="cakeWrapper">
+
+            <!-- Cake left part -->
+            <div class="cake-piece left">🎂</div>
+
+            <!-- Cake center part -->
+            <div class="cake-piece center">🎂</div>
+
+            <!-- Cake right part -->
+            <div class="cake-piece right">🎂</div>
+
+        </div>
+
+        <div class="cut-text">Tap to cut the cake</div>
+    </div>
+
+    <!-- Sender name -->
+    <div class="from">– From: Kailas</div>
+
+    <!-- Music button -->
+    <button onclick="toggleMusic()">🎵 Music On / Off</button>
+</div>
+
+<!-- ===== BACKGROUND MUSIC ===== -->
+<audio id="music" loop>
+    <source src="happy-birthday-155461.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+
+    /* URL માંથી name parameter લે છે */
+    const params = new URLSearchParams(window.location.search);
+    const nameFromURL = params.get("name");
+
+    /* જો name મળ્યું હોય તો page પર set કરે */
+    if(nameFromURL){
+        document.getElementById("name").innerText = nameFromURL;
+    }
+
+    /* Confetti generate કરવા loop */
+    for(let i=0;i<90;i++)
+    {
+        let c=document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"vw";
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        c.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(c);
+    }
+
+    /* Cake cut function */
+    function cutCake(){
+        /* cakeWrapper પર cut class add/remove થાય */
+        document.getElementById("cakeWrapper")
+                .classList.toggle("cut");
+    }
+
+    /* Music control */
+    const music=document.getElementById("music");
+
+    function toggleMusic(){
+        music.paused ? music.play() : music.pause();
+    }
+
+    /* Mobile autoplay fix */
+    document.body.addEventListener("click",()=>{
+        if(music.paused) music.play();
+    },{once:true});
+
+</script>
+
+</body>
+</html>
